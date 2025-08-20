@@ -49,15 +49,16 @@
             <!-- Logo -->
             <a href="#home" class="text-xl md:text-2xl font-bold font-poppins text-gray-900" onclick="showPage('home'); return false;">OratorIQ</a>
             
-            <!-- Contenedor para los botones de navegación - Ahora usa flex-wrap y justify-center -->
+            <!-- Contenedor para los botones de navegación -->
+            <!-- CORRECCIÓN: Se usa flex-wrap y justify-center para organizar los botones en varias líneas si no caben -->
             <div class="flex flex-wrap justify-center items-center gap-2 md:gap-4 flex-grow">
-                <button class="px-4 py-2 text-sm md:text-base font-medium rounded-full transition-colors duration-200 border border-gray-300 text-gray-800 hover:bg-gray-100" onclick="showPage('cursos');">
+                <button class="px-4 py-2 text-sm md:text-base font-medium rounded-full transition-colors duration-200 border border-gray-300 text-gray-800 hover:bg-gray-100 min-w-[100px]" onclick="showPage('cursos');">
                     Cursos
                 </button>
-                <button class="px-4 py-2 text-sm md:text-base font-medium rounded-full transition-colors duration-200 border border-gray-300 text-gray-800 hover:bg-gray-100" onclick="showPage('reservas');">
+                <button class="px-4 py-2 text-sm md:text-base font-medium rounded-full transition-colors duration-200 border border-gray-300 text-gray-800 hover:bg-gray-100 min-w-[100px]" onclick="showPage('reservas');">
                     Reservas
                 </button>
-                <button class="px-4 py-2 text-sm md:text-base font-medium rounded-full transition-colors duration-200 border border-gray-300 text-gray-800 hover:bg-gray-100" onclick="showPage('importante');">
+                <button class="px-4 py-2 text-sm md:text-base font-medium rounded-full transition-colors duration-200 border border-gray-300 text-gray-800 hover:bg-gray-100 min-w-[100px]" onclick="showPage('importante');">
                     Importante
                 </button>
             </div>
