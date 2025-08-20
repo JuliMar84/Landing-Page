@@ -45,14 +45,12 @@
 
     <!-- Barra de navegación -->
     <nav class="sticky top-0 w-full bg-white bg-opacity-90 backdrop-blur-sm z-50 shadow-sm">
-        <div class="container mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-2">
-            <!-- Contenedor para el logo y los botones de navegación (a la izquierda) -->
-            <!-- Se añade flex-wrap y gap para mejor espaciado en móviles -->
-            <div class="flex flex-wrap items-center gap-2 md:space-x-4 md:flex-nowrap">
-                <!-- Logo con fuente moderna y negrita -->
-                <a href="#home" class="text-xl md:text-2xl font-bold font-poppins text-gray-900" onclick="showPage('home'); return false;">OratorIQ</a>
-                
-                <!-- Botones de navegación -->
+        <div class="container mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+            <!-- Logo -->
+            <a href="#home" class="text-xl md:text-2xl font-bold font-poppins text-gray-900" onclick="showPage('home'); return false;">OratorIQ</a>
+            
+            <!-- Contenedor para los botones de navegación - Ahora usa flex-wrap y justify-center -->
+            <div class="flex flex-wrap justify-center items-center gap-2 md:gap-4 flex-grow">
                 <button class="px-4 py-2 text-sm md:text-base font-medium rounded-full transition-colors duration-200 border border-gray-300 text-gray-800 hover:bg-gray-100" onclick="showPage('cursos');">
                     Cursos
                 </button>
@@ -64,7 +62,7 @@
                 </button>
             </div>
             
-            <!-- Botón de WhatsApp (a la derecha) -->
+            <!-- Botón de WhatsApp -->
             <div>
                 <a href="https://wa.me/5491126514348" target="_blank" class="px-4 py-2 text-sm md:text-base font-medium rounded-full transition-colors duration-200 border border-gray-300 text-gray-800 hover:bg-gray-100">
                     Chateá conmigo
@@ -89,7 +87,7 @@
                 
                 <!-- Párrafo descriptivo -->
                 <div class="gradient-line my-6 max-w-sm mx-auto"></div>
-                <p class="font-roboto text-base md:text-lg text-gray-600 max-w-2xl mx-auto">El cambio empieza cuando te mostras sin filtros ni miedo, cuando te atreves a ser visto, sin pedir permiso.</p>
+                <p class="font-roboto text-base md:text-lg text-gray-600 max-w-2xl mx-auto">El cambio empieza en el momento en que te mostras sin filtros ni miedo, cuando te atreves a ser visto, sin pedir permiso.</p>
             </div>
         </section>
 
