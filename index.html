@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OratorIQ</title>
+    <!-- Incluye Tailwind CSS para un estilo moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Importa las fuentes de Google: 'Poppins' para títulos y 'Roboto' para cuerpo */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;700&display=swap');
+
+        /* Aplica las fuentes a los elementos correspondientes */
+        .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+        .font-roboto {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* Estilo para la imagen circular con filtro de blanco y negro */
+        #hero-image {
+            filter: grayscale(100%);
+            object-fit: cover;
+        }
+
+        /* Estilo para la línea con degradado */
+        .gradient-line {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #d1d5db, transparent);
+            width: 100%;
+        }
+
+        /*
+         * Las secciones ya no necesitan clases de transición de opacidad,
+         * el desplazamiento suave se maneja con JavaScript.
+         */
+        .page-section {
+            min-height: 50vh; /* Agregado para que las secciones cortas tengan espacio y el scroll sea visible */
+            padding-top: 5rem; /* Espacio para evitar que el encabezado fijo oculte el contenido */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-roboto leading-relaxed">
+
+    <!-- Barra de navegación -->
+    <nav class="sticky top-0 w-full bg-white bg-opacity-90 backdrop-blur-sm z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-2">
+            <!-- Contenedor para el logo y los botones de navegación (a la izquierda) -->
+            <!-- Se añade flex-wrap y gap para mejor espaciado en móviles -->
+            <div class="flex flex-wrap items-center gap-2 md:space-x-4 md:flex-nowrap">
+                <!-- Logo con fuente moderna y negrita -->
+                <a href="#home" class="text-xl md:text-2xl font-bold font-poppins text-gray-900" onclick="showPage('home'); return false;">OratorIQ</a>
+                
+                <!-- Botones de navegación -->
+                <button class="px-4 py-2 text-sm md:text-base font-medium rounded-full transition-colors duration-200 border border-gray-300 text-gray-800 hover:bg-gray-100" onclick="showPage('cursos');">
+                    Cursos
+                </button>
+                <button class="px-4 py-2 text-sm md:text-base font-medium rounded-full transition-colors duration-200 border border-gray-300 text-gray-800 hover:bg-gray-100" onclick="showPage('reservas');">
+                    Reservas
+                </button>
+                <button class="px-4 py-2 text-sm md:text-base font-medium rounded-full transition-colors duration-200 border border-gray-300 text-gray-800 hover:bg-gray-100" onclick="showPage('importante');">
+                    Importante
+                </button>
+            </div>
+            
+            <!-- Botón de WhatsApp (a la derecha) -->
+            <div>
+                <a href="https://wa.me/5491126514348" target="_blank" class="px-4 py-2 text-sm md:text-base font-medium rounded-full transition-colors duration-200 border border-gray-300 text-gray-800 hover:bg-gray-100">
+                    Chateá conmigo
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenedor principal para las páginas -->
+    <main class="container mx-auto px-4 py-8 md:py-16">
+
+        <!-- Sección de Inicio (Hero Header) -->
+        <section id="home" class="page-section text-center">
+            <div class="max-w-3xl mx-auto">
+                <!-- Contenedor circular con la imagen, ahora más grande (w-52 h-52) -->
+                <div class="w-52 h-52 mx-auto rounded-full overflow-hidden mb-6 shadow-lg border-4 border-gray-200">
+                    <img id="hero-image" src="https://u.cubeupload.com/julieon/9d9ff8bc026b4d6abad1.png" alt="Retrato de persona en blanco y negro" class="w-full h-full">
+                </div>
+                
+                <!-- Título principal -->
+                <h1 class="font-poppins font-extrabold text-4xl md:text-6xl text-gray-900 mb-4">Tu actitud habla antes que tus palabras.</h1>
+                
+                <!-- Párrafo descriptivo -->
+                <div class="gradient-line my-6 max-w-sm mx-auto"></div>
+                <p class="font-roboto text-base md:text-lg text-gray-600 max-w-2xl mx-auto">El cambio empieza cuando te mostras sin filtros ni miedo, cuando te atreves a ser visto, sin pedir permiso.</p>
+            </div>
+        </section>
+
+        <!-- Sección de Cursos -->
+        <section id="cursos" class="page-section text-center">
+            <h2 class="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-8">Nuestros Cursos</h2>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8">
+                <!-- Botón de Curso Regular -->
+                <button class="bg-gray-800 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-gray-900 transition-colors duration-200 transform hover:scale-105" onclick="showPage('curso_regular');">
+                    Curso Regular
+                </button>
+                <!-- Botón de Curso Especial, ahora redirige a su propia sección -->
+                <button class="bg-gray-800 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-gray-900 transition-colors duration-200 transform hover:scale-105" onclick="showPage('curso_especial');">
+                    Curso Especial
+                </button>
+            </div>
+        </section>
+
+        <!-- Sección de Reservas -->
+        <section id="reservas" class="page-section text-center">
+            <h2 class="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-8">Reserva tu Sesión</h2>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8">
+                
+                <!-- Botón 1: Sesión de 30 mins -->
+                <a href="https://calendly.com/session30/30min" target="_blank" class="bg-gray-800 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-gray-900 transition-colors duration-200 transform hover:scale-105">
+                    Sesión de 30 mins
+                </a>
+
+                <!-- Botón 2: Sesión de 1 hr -->
+                <a href="https://calendly.com/juliemartini/reservation" target="_blank" class="bg-gray-800 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-gray-900 transition-colors duration-200 transform hover:scale-105">
+                    Sesión de 1 hr
+                </a>
+
+                <!-- Botón 3: Entrevista inicial -->
+                <a href="https://calendly.com/session30/30min?month=2025-08" target="_blank" class="bg-gray-800 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-gray-900 transition-colors duration-200 transform hover:scale-105">
+                    Entrevista Inicial
+                </a>
+            </div>
+        </section>
+
+        <!-- Sección de Curso Regular -->
+        <section id="curso_regular" class="page-section text-center">
+            <h2 class="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-8">Curso Regular</h2>
+            <div class="max-w-md mx-auto bg-gray-100 p-6 rounded-2xl shadow-xl border border-gray-200">
+                <!-- Se añade la clase text-left para alinear el texto a la izquierda -->
+                <p class="text-sm md:text-base text-gray-700 mb-6 text-left">
+                    <strong>Niveles:</strong> desde principiante absoluto (A1) hasta avanzado (C1/C2).<br><br>
+                    <strong>Material:</strong> oficial y estandarizado, alineado al Marco Común Europeo de Referencia (CEFR).<br><br>
+                    <strong>Ideal para:</strong> quienes buscan un progreso estructurado y sólido en inglés general.
+                </p>
+                <!-- Botón para ir a la sección de precios -->
+                <button class="bg-gray-900 text-white font-semibold py-2 px-6 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200" onclick="showPage('precios');">
+                    Comprar
+                </button>
+            </div>
+        </section>
+
+        <!-- Sección del Curso Especial -->
+        <section id="curso_especial" class="page-section text-center">
+            <h2 class="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-8">Curso Especial</h2>
+            <div class="max-w-md mx-auto bg-gray-100 p-6 rounded-2xl shadow-xl border border-gray-200 flex flex-col justify-between items-center h-full">
+                <div>
+                    <p class="text-sm md:text-base text-gray-700 mb-6 text-left">
+                        El estudiante propone su propio plan de estudio.<br><br>
+                        <strong>Orientaciones específicas:</strong> mercado laboral y entrevistas, finanzas, marketing, medicina, o preparación de exámenes internacionales (FCE, CAE, IELTS, TOEFL).<br><br>
+                        <strong>Material:</strong> adaptado a la necesidad concreta de cada alumno.<br><br>
+                        <strong>Ideal para:</strong> quienes tienen un objetivo puntual y quieren enfocarse en él.
+                    </p>
+                </div>
+                <!-- Botón para ir a la nueva página de opciones de compra del curso especial -->
+                <div class="text-center w-full">
+                    <button class="bg-gray-900 text-white font-semibold py-2 px-6 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200" onclick="showPage('curso_especial_precios');">
+                        Comprar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Precios (para Curso Regular) -->
+        <section id="precios" class="page-section">
+            <!-- Título de sección centrado -->
+            <h2 class="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-8 text-center">Precios y Planes (Curso Regular)</h2>
+            <!-- El contenedor principal se cambió a `items-stretch` para asegurar la misma altura en los cuadros -->
+            <div class="flex flex-col md:flex-row items-stretch justify-center space-y-8 md:space-y-0 md:space-x-8">
+                
+                <!-- Botón/Card para el plan Básico -->
+                <div class="flex flex-col justify-between w-full md:w-1/2 max-w-xs bg-white p-6 rounded-2xl shadow-xl border border-gray-200 text-left">
+                    <div>
+                        <h3 class="font-poppins font-bold text-xl mb-4 text-center">Básico</h3>
+                        <p class="text-sm md:text-base text-gray-700 mb-6">
+                            Reserva tus clases según la disponibilidad general.<br>
+                            ⏰ Reservas: 8:00 a 23:30 (UTC -3, hora de Argentina)<br>
+                            ❌ No se puede reservar días feriados de Argentina ni fines de semana.<br>
+                            ❗ Cancelación: Mínimo 24 hs de anticipación para evitar la pérdida de la clase.
+                        </p>
+                    </div>
+                    <div class="text-center">
+                        <button class="bg-gray-900 text-white font-semibold py-2 px-6 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200" onclick="showPage('compra_basico');">
+                            Comprar
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Botón/Card para el plan Premium -->
+                <div class="flex flex-col justify-between w-full md:w-1/2 max-w-xs bg-gray-900 text-white p-6 rounded-2xl shadow-xl border border-gray-700 text-left">
+                    <div>
+                        <h3 class="font-poppins font-bold text-xl mb-4 text-center">Premium</h3>
+                        <p class="text-sm md:text-base text-gray-200 mb-6">
+                            Disfruta de la máxima flexibilidad para tu agenda.<br>
+                            ✅ Reservas: 24 hs al día, los 365 días del año.<br>
+                            ✅ Se puede reservar días feriados y fines de semana.<br>
+                            ✔️ Cancelación: Puedes cancelar en el mismo día sin perder la clase.
+                        </p>
+                    </div>
+                    <div class="text-center">
+                        <button class="bg-white text-gray-900 font-semibold py-2 px-6 rounded-full shadow-md hover:bg-gray-100 transition-colors duration-200" onclick="showPage('compra_premium');">
+                            Comprar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Precios (para Curso Especial) -->
+        <section id="curso_especial_precios" class="page-section">
+            <h2 class="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-8 text-center">Precios y Planes (Curso Especial)</h2>
+            <div class="flex flex-col md:flex-row items-stretch justify-center space-y-8 md:space-y-0 md:space-x-8">
+                
+                <!-- Botón/Card para el plan Básico de Curso Especial -->
+                <div class="flex flex-col justify-between w-full md:w-1/2 max-w-xs bg-white p-6 rounded-2xl shadow-xl border border-gray-200 text-left">
+                    <div>
+                        <h3 class="font-poppins font-bold text-xl mb-4 text-center">Básico</h3>
+                        <p class="text-sm md:text-base text-gray-700 mb-6">
+                            Reserva tus clases según la disponibilidad general.<br>
+                            ⏰ Reservas: 8:00 a 23:30 (UTC -3, hora de Argentina)<br>
+                            ❌ No se puede reservar días feriados de Argentina ni fines de semana.<br>
+                            ❗ Cancelación: Mínimo 24 hs de anticipación para evitar la pérdida de la clase.
+                        </p>
+                    </div>
+                    <div class="text-center">
+                        <button class="bg-gray-900 text-white font-semibold py-2 px-6 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200" onclick="showPage('compra_especial_basico');">
+                        Comprar
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Botón/Card para el plan Premium de Curso Especial -->
+                <div class="flex flex-col justify-between w-full md:w-1/2 max-w-xs bg-gray-900 text-white p-6 rounded-2xl shadow-xl border border-gray-700 text-left">
+                    <div>
+                        <h3 class="font-poppins font-bold text-xl mb-4 text-center">Premium</h3>
+                        <p class="text-sm md:text-base text-gray-200 mb-6">
+                            Disfruta de la máxima flexibilidad para tu agenda.<br>
+                            ✅ Reservas: 24 hs al día, los 365 días del año.<br>
+                            ✅ Se puede reservar días feriados y fines de semana.<br>
+                            ✔️ Cancelación: Puedes cancelar en el mismo día sin perder la clase.
+                        </p>
+                    </div>
+                    <div class="text-center">
+                        <button class="bg-white text-gray-900 font-semibold py-2 px-6 rounded-full shadow-md hover:bg-gray-100 transition-colors duration-200" onclick="showPage('compra_especial_premium');">
+                            Comprar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Compra del Plan Básico (Curso Regular) -->
+        <section id="compra_basico" class="page-section text-center">
+            <h2 class="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-8">Opciones de Compra - Plan Básico (Regular)</h2>
+            <div class="flex flex-col items-center justify-center space-y-6">
+                
+                <!-- Botón de Descuento por Transferencia -->
+                <button id="showTransferBtn" class="bg-gray-800 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-gray-900 transition-colors duration-200 transform hover:scale-105">
+                    Descuento por transferencia
+                </button>
+
+                <!-- Botón de Pago en Dólares/Euros -->
+                <button id="showPaypalBtn" class="bg-blue-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-blue-700 transition-colors duration-200 transform hover:scale-105">
+                    Pago en Dólares/Euros
+                </button>
+
+                <!-- Contenido de Transferencia (inicialmente oculto) -->
+                <div id="transferenciaInfo" class="hidden w-full max-w-md bg-gray-100 p-6 rounded-2xl shadow-xl border border-gray-200 text-center">
+                    <p class="text-gray-700 font-bold mb-4">Haz la transferencia al alias: julie.online</p>
+                    <div class="space-y-4">
+                        <button class="w-full bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Pack x4 $80.000
+                        </button>
+                        <button class="w-full bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Pack x8 $140.000
+                        </button>
+                        <button class="w-full bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Megapack x48 $500.000
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Contenido de PayPal (inicialmente oculto) -->
+                <div id="paypalInfo" class="hidden w-full max-w-md bg-gray-100 p-6 rounded-2xl shadow-xl border border-gray-200 text-center">
+                    <h4 class="text-gray-700 font-bold mb-4">Pagos a través de PayPal</h4>
+                    <div class="space-y-4">
+                        <a href="https://www.paypal.com/ncp/payment/WRCM472NNDERS" target="_blank" class="w-full block bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Pack x4 $95
+                        </a>
+                        <a href="https://www.paypal.com/ncp/payment/ZNV7RTMXMKGLN" target="_blank" class="w-full block bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Pack x8 $177
+                        </a>
+                        <a href="https://www.paypal.com/ncp/payment/BFUBPGXF7WNSW" target="_blank" class="w-full block bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Megapack x48 $630
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Botones de En Cuotas -->
+                <div class="w-full max-w-md space-y-4">
+                    <h3 class="font-poppins font-bold text-2xl text-gray-900 mb-4">En cuotas</h3>
+                    <a href="https://mpago.la/2ffowW4" target="_blank" class="block w-full text-center bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200">
+                        Pack x4 $95.000
+                    </a>
+                    <a href="https://mpago.la/2vcNi8c" target="_blank" class="block w-full text-center bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200">
+                        Pack x8 $177.000
+                    </a>
+                    <a href="https://mpago.la/1xHScrY" target="_blank" class="block w-full text-center bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200">
+                        Megapack x48 $637.000
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE COMPRA DEL PLAN PREMIUM (Curso Regular) -->
+        <section id="compra_premium" class="page-section text-center">
+            <h2 class="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-8">Opciones de Compra - Plan Premium (Regular)</h2>
+            <div class="flex flex-col items-center justify-center space-y-6">
+                
+                <!-- Botón de Descuento por Transferencia -->
+                <button id="showTransferPremiumBtn" class="bg-gray-800 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-gray-900 transition-colors duration-200 transform hover:scale-105">
+                    Descuento por transferencia
+                </button>
+                
+                <!-- Botón de Pago en Dólares/Euros -->
+                <button id="showPaypalPremiumBtn" class="bg-blue-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-blue-700 transition-colors duration-200 transform hover:scale-105">
+                    Pago en Dólares/Euros
+                </button>
+
+                <!-- Contenido de Transferencia (inicialmente oculto) -->
+                <div id="transferenciaPremiumInfo" class="hidden w-full max-w-md bg-gray-100 p-6 rounded-2xl shadow-xl border border-gray-200 text-center">
+                    <p class="text-gray-700 font-bold mb-4">Haz la transferencia al alias: julie.online</p>
+                    <div class="space-y-4">
+                        <button class="w-full bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Pack x4 $120.000
+                        </button>
+                        <button class="w-full bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Pack x8 $210.000
+                        </button>
+                        <button class="w-full bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Megapack x48 $750.000
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contenido de PayPal (inicialmente oculto) -->
+                <div id="paypalPremiumInfo" class="hidden w-full max-w-md bg-gray-100 p-6 rounded-2xl shadow-xl border border-gray-200 text-center">
+                    <h4 class="text-gray-700 font-bold mb-4">Pagos a través de PayPal</h4>
+                    <div class="space-y-4">
+                        <a href="https://www.paypal.com/ncp/payment/X6AN83Z6EY76A" target="_blank" class="w-full block bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Pack x4 $150
+                        </a>
+                        <a href="https://www.paypal.com/ncp/payment/GCYLWJ6LMZLVL" target="_blank" class="w-full block bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Pack x8 $200
+                        </a>
+                        <a href="https://www.paypal.com/ncp/payment/L8Z44FQCFQ9KL" target="_blank" class="w-full block bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Megapack x48 $945
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Botones de En Cuotas -->
+                <div class="w-full max-w-md space-y-4">
+                    <h3 class="font-poppins font-bold text-2xl text-gray-900 mb-4">En cuotas</h3>
+                    <a href="https://mpago.la/1KQEojd" target="_blank" class="block w-full text-center bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200">
+                        Pack x4 $145.000
+                    </a>
+                    <a href="https://mpago.la/1ZUp4GM" target="_blank" class="block w-full text-center bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200">
+                        Pack x8 $268.000
+                    </a>
+                    <a href="https://mpago.la/1mGTjsM" target="_blank" class="block w-full text-center bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200">
+                        Megapack x48 $950.000
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE COMPRA DEL PLAN ESPECIAL BÁSICO -->
+        <section id="compra_especial_basico" class="page-section text-center">
+            <h2 class="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-8">Opciones de Compra - Plan Básico (Especial)</h2>
+            <div class="flex flex-col items-center justify-center space-y-6">
+                <!-- Botón de Descuento por Transferencia -->
+                <button id="showTransferEspecialBtn" class="bg-gray-800 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-gray-900 transition-colors duration-200 transform hover:scale-105">
+                    Descuento por transferencia
+                </button>
+                
+                <!-- Botón de Pago en Dólares/Euros -->
+                <button id="showPaypalEspecialBtn" class="bg-blue-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-blue-700 transition-colors duration-200 transform hover:scale-105">
+                    Pago en Dólares/Euros
+                </button>
+
+                <!-- Contenido de Transferencia (inicialmente oculto) -->
+                <div id="transferenciaEspecialInfo" class="hidden w-full max-w-md bg-gray-100 p-6 rounded-2xl shadow-xl border border-gray-200 text-center">
+                    <p class="text-gray-700 font-bold mb-4">Haz la transferencia al alias: julie.online</p>
+                    <div class="space-y-4">
+                        <button class="w-full bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Pack x1 $60.000
+                        </button>
+                        <button class="w-full bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Pack x4 $150.000
+                        </button>
+                        <button class="w-full bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Pack x8 $250.000
+                        </button>
+                        <button class="w-full bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Megapack x48 $1.500.000
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contenido de PayPal (inicialmente oculto) -->
+                <div id="paypalEspecialInfo" class="hidden w-full max-w-md bg-gray-100 p-6 rounded-2xl shadow-xl border border-gray-200 text-center">
+                    <h4 class="text-gray-700 font-bold mb-4">Pagos a través de PayPal</h4>
+                    <div class="space-y-4">
+                        <a href="https://www.paypal.com/ncp/payment/N4G4H653T28ZU" target="_blank" class="w-full block bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Pack x4 $160
+                        </a>
+                        <a href="https://www.paypal.com/ncp/payment/4WC2UA5ABNMM4" target="_blank" class="w-full block bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Pack x8 $250
+                        </a>
+                        <a href="https://www.paypal.com/ncp/payment/QCCATVK25GD74" target="_blank" class="w-full block bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Megapack x48 $720
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Botones de En Cuotas -->
+                <div class="w-full max-w-md space-y-4">
+                    <h3 class="font-poppins font-bold text-2xl text-gray-900 mb-4">En cuotas</h3>
+                    <a href="https://mpago.la/17BK1Cs" target="_blank" class="block w-full text-center bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200">
+                        Pack x1 $66.000
+                    </a>
+                    <a href="https://mpago.la/2B6g9wf" target="_blank" class="block w-full text-center bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200">
+                        Pack x4 $236.000
+                    </a>
+                    <a href="https://mpago.la/1tzssW5" target="_blank" class="block w-full text-center bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200">
+                        Pack x8 $300.000
+                    </a>
+                    <a href="https://mpago.la/2hpMZTB" target="_blank" class="block w-full text-center bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200">
+                        Megapack x48 $1.730.000
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE COMPRA DEL PLAN PREMIUM ESPECIAL -->
+        <section id="compra_especial_premium" class="page-section text-center">
+            <h2 class="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-8">Opciones de Compra - Plan Premium (Especial)</h2>
+            <div class="flex flex-col items-center justify-center space-y-6">
+                
+                <!-- Botón de Descuento por Transferencia -->
+                <button id="showTransferPremiumEspecialBtn" class="bg-gray-800 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-gray-900 transition-colors duration-200 transform hover:scale-105">
+                    Descuento por transferencia
+                </button>
+
+                <!-- Botón de Pago en Dólares/Euros -->
+                <button id="showPaypalPremiumEspecialBtn" class="bg-blue-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-blue-700 transition-colors duration-200 transform hover:scale-105">
+                    Pago en Dólares/Euros
+                </button>
+
+                <!-- Contenido de Transferencia (inicialmente oculto) -->
+                <div id="transferenciaPremiumEspecialInfo" class="hidden w-full max-w-md bg-gray-100 p-6 rounded-2xl shadow-xl border border-gray-200 text-center">
+                    <p class="text-gray-700 font-bold mb-4">Haz la transferencia al alias: julie.online</p>
+                    <div class="space-y-4">
+                        <button class="w-full bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Pack x1 $90.000
+                        </button>
+                        <button class="w-full bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Pack x4 $225.000
+                        </button>
+                        <button class="w-full bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Pack x8 $375.000
+                        </button>
+                        <button class="w-full bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Megapack x48 $2.250.000
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contenido de PayPal (inicialmente oculto) -->
+                <div id="paypalPremiumEspecialInfo" class="hidden w-full max-w-md bg-gray-100 p-6 rounded-2xl shadow-xl border border-gray-200 text-center">
+                    <h4 class="text-gray-700 font-bold mb-4">Pagos a través de PayPal</h4>
+                    <div class="space-y-4">
+                        <a href="https://www.paypal.com/ncp/payment/2C3RGUL82QU3W" target="_blank" class="w-full block bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Pack x4 $240
+                        </a>
+                        <a href="https://www.paypal.com/ncp/payment/GGVUMECRTC95Y" target="_blank" class="w-full block bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Pack x8 $375
+                        </a>
+                        <a href="https://www.paypal.com/ncp/payment/E8YCKYRARK8BW" target="_blank" class="w-full block bg-white text-gray-800 font-semibold py-2 rounded-full shadow-md border border-gray-400 hover:bg-gray-200 transition-colors duration-200">
+                            Megapack x48 $1430
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Botones de En Cuotas -->
+                <div class="w-full max-w-md space-y-4">
+                    <h3 class="font-poppins font-bold text-2xl text-gray-900 mb-4">En cuotas</h3>
+                    <a href="https://mpago.la/2LgvNKb" target="_blank" class="block w-full text-center bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200">
+                        Pack x1 $100.000
+                    </a>
+                    <a href="https://mpago.la/33GXepn" target="_blank" class="block w-full text-center bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200">
+                        Pack x4 $354.000
+                    </a>
+                    <a href="https://mpago.la/2EUkibB" target="_blank" class="block w-full text-center bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200">
+                        Pack x8 $450.000
+                    </a>
+                    <a href="https://mpago.la/1P5izW7" target="_blank" class="block w-full text-center bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200">
+                        Megapack x48 $2.480.000
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nueva Sección de Reglas de Trabajo -->
+        <section id="importante" class="page-section">
+            <h2 class="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-8 text-center">📘 Mis reglas de trabajo</h2>
+            <div class="max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-xl border border-gray-200 text-gray-700 leading-relaxed space-y-4">
+                <p>
+                    <strong>🆓 Primera entrevista</strong><br>
+                    La primer entrevista es sin cargo.
+                </p>
+                <p>
+                    <strong>💻 Modalidad y dispositivos</strong><br>
+                    Modalidad: Online sincrónico.<br>
+                    Plataforma: Zoom.<br>
+                    Dispositivos:<br>
+                    Laptop/PC → para todo tipo de clases.<br>
+                    Teléfono/Tablet → solo para clases de conversación (no permiten interacción completa con el material).
+                </p>
+                <p>
+                    <strong>⏰ Horarios de trabajo</strong><br>
+                    Lunes a Viernes: 8:00 – 00:00 (hora Argentina, UTC-3).<br>
+                    En ese rango también estoy en clases → respondo mensajes tan pronto pueda.<br>
+                    Fuera de ese horario los mensajes llegan, pero respondo el siguiente día hábil.
+                </p>
+                <p>
+                    <strong>🔗 Zoom</strong><br>
+                    Siempre usamos el mismo link (📌 agrégalo a favoritos).<br>
+                    Lo encontrarás en:<br>
+                    Este catálogo de WhatsApp.<br>
+                    El mail de confirmación.<br>
+                    Calendly.<br>
+                    Los detalles del evento en tu calendario.<br>
+                    No necesita contraseña. Si te pide, usá: 1122.
+                </p>
+                <p>
+                    <strong>📅 Reservas</strong><br>
+                    Las reservas se hacen solo por Calendly.<br>
+                    Si no ves horarios → ya están ocupados.<br>
+                    Para cambiar fecha u horario → usá el link de Calendly en tu mail/calendario (❌ nunca por WhatsApp).<br>
+                    El máximo de reservas = número de horas de tu pack activo. Ejemplo: pack x4 → hasta 4hs reservadas.<br>
+                    Reservas de más serán canceladas automáticamente.
+                </p>
+                <p>
+                    <strong>🎟️ Packs</strong><br>
+                    Regulares: Lunes a Viernes 8 a 00.<br>
+                    Premium: 24/7 (incluye sábados, domingos y feriados).<br>
+                    Exámenes o planes personalizados → solo con Pack Special o Special Premium.<br>
+                    Los packs son individuales (si venís con otra persona, cada uno debe tener pack o se consumen dos sesiones).<br>
+                    Podés usar tus horas en sesiones de 1h o 30min, combinando como quieras.<br>
+                    Validez: 1 año desde la activación.<br>
+                    ❌ No tienen reembolso.<br>
+                    ✔ Podés transferir horas restantes a otra persona.
+                </p>
+                <p>
+                    <strong>📌 Cancelaciones y reprogramaciones</strong><br>
+                    Hasta 24h antes → podés reprogramar sin problema.<br>
+                    Dentro de las 24h → la sesión se cuenta como tomada (sin excepción).<br>
+                    Si ya no te quedan horas, se cancela la reserva (a menos que actives un nuevo pack).
+                </p>
+                <p>
+                    <strong>🕒 Puntualidad</strong><br>
+                    Tiempo de espera: 10 minutos.<br>
+                    Si no te conectás → se considera clase dictada.<br>
+                    Si yo no me conecto → después de 10min podés salir y esa hora queda a tu favor.<br>
+                    ❌ No envío recordatorios al inicio de la clase.<br>
+                    Recomendación: revisá tu calendario al empezar el día.
+                </p>
+                <p>
+                    <strong>⚠ Importante</strong><br>
+                    Trabajo sola pero con muchos alumnos, por eso los cambios siempre deben gestionarse en Calendly.<br>
+                    Recomiendo sincronizar tu calendario con tu mail o agregar manualmente las sesiones.<br>
+                    Me reservo el derecho de admisión y permanencia en los cursos.
+                </p>
+                <p class="text-center font-bold">
+                    👉 Responde "de acuerdo" para confirmar que leíste y aceptás estas reglas.
+                </p>
+                <div class="text-center mt-6">
+                    <button class="bg-gray-900 text-white font-semibold py-2 px-6 rounded-full shadow-md hover:bg-gray-700 transition-colors duration-200" onclick="showPage('cursos');">
+                        Estoy de acuerdo
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Función para mostrar la sección correcta y desplazar la vista
+        function showPage(pageId) {
+            // Encuentra la sección a la que se desea navegar
+            const targetSection = document.getElementById(pageId);
+            if (targetSection) {
+                // Utiliza scrollIntoView para un desplazamiento suave
+                targetSection.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        }
+        
+        // Maneja la visibilidad del contenido de transferencia del plan Básico regular
+        const showTransferBtn = document.getElementById('showTransferBtn');
+        const transferenciaInfo = document.getElementById('transferenciaInfo');
+        const showPaypalBtn = document.getElementById('showPaypalBtn');
+        const paypalInfo = document.getElementById('paypalInfo');
+
+        // Se agrega un chequeo para asegurar que los elementos existen antes de agregar los listeners
+        if (showTransferBtn) {
+            showTransferBtn.addEventListener('click', () => {
+                transferenciaInfo.classList.toggle('hidden');
+                paypalInfo.classList.add('hidden'); // Oculta el otro
+            });
+        }
+        
+        if (showPaypalBtn) {
+            showPaypalBtn.addEventListener('click', () => {
+                paypalInfo.classList.toggle('hidden');
+                transferenciaInfo.classList.add('hidden'); // Oculta el otro
+            });
+        }
+
+        // Maneja la visibilidad del contenido de transferencia del plan Premium regular
+        const showTransferPremiumBtn = document.getElementById('showTransferPremiumBtn');
+        const transferenciaPremiumInfo = document.getElementById('transferenciaPremiumInfo');
+        const showPaypalPremiumBtn = document.getElementById('showPaypalPremiumBtn');
+        const paypalPremiumInfo = document.getElementById('paypalPremiumInfo');
+
+        if (showTransferPremiumBtn) {
+            showTransferPremiumBtn.addEventListener('click', () => {
+                transferenciaPremiumInfo.classList.toggle('hidden');
+                paypalPremiumInfo.classList.add('hidden');
+            });
+        }
+
+        if (showPaypalPremiumBtn) {
+            showPaypalPremiumBtn.addEventListener('click', () => {
+                paypalPremiumInfo.classList.toggle('hidden');
+                transferenciaPremiumInfo.classList.add('hidden');
+            });
+        }
+
+        // Maneja la visibilidad del contenido de transferencia del plan Especial Básico
+        const showTransferEspecialBtn = document.getElementById('showTransferEspecialBtn');
+        const transferenciaEspecialInfo = document.getElementById('transferenciaEspecialInfo');
+        const showPaypalEspecialBtn = document.getElementById('showPaypalEspecialBtn');
+        const paypalEspecialInfo = document.getElementById('paypalEspecialInfo');
+
+        if (showTransferEspecialBtn) {
+            showTransferEspecialBtn.addEventListener('click', () => {
+                transferenciaEspecialInfo.classList.toggle('hidden');
+                paypalEspecialInfo.classList.add('hidden');
+            });
+        }
+        
+        if (showPaypalEspecialBtn) {
+            showPaypalEspecialBtn.addEventListener('click', () => {
+                paypalEspecialInfo.classList.toggle('hidden');
+                transferenciaEspecialInfo.classList.add('hidden');
+            });
+        }
+
+        // Maneja la visibilidad del contenido de transferencia del plan Premium Especial
+        const showTransferPremiumEspecialBtn = document.getElementById('showTransferPremiumEspecialBtn');
+        const transferenciaPremiumEspecialInfo = document.getElementById('transferenciaPremiumEspecialInfo');
+        const showPaypalPremiumEspecialBtn = document.getElementById('showPaypalPremiumEspecialBtn');
+        const paypalPremiumEspecialInfo = document.getElementById('paypalPremiumEspecialInfo');
+
+        if (showTransferPremiumEspecialBtn) {
+            showTransferPremiumEspecialBtn.addEventListener('click', () => {
+                transferenciaPremiumEspecialInfo.classList.toggle('hidden');
+                paypalPremiumEspecialInfo.classList.add('hidden');
+            });
+        }
+        
+        if (showPaypalPremiumEspecialBtn) {
+            showPaypalPremiumEspecialBtn.addEventListener('click', () => {
+                paypalPremiumEspecialInfo.classList.toggle('hidden');
+                transferenciaPremiumEspecialInfo.classList.add('hidden');
+            });
+        }
+    </script>
+</body>
+</html>
